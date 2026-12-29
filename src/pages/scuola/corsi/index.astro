@@ -6,7 +6,9 @@ import BandaChart from '../../../components/BandaChart.astro';
 import type { ComponentProps } from 'astro/types';
 import TextAndImageHero from '../../../components/sections/heros/TextAndImageHero.astro';
 import HeroSlider from '../../../components/sections/heros/HeroSlider.astro';
+import { nodoElencoCorsi } from '../../../lib/datiStrutturati';
 import {
+	corsi,
 	corsiPerSlug,
 	corsiStrumento,
 	corsiAltri,
@@ -23,6 +25,7 @@ const seo = {
 	title: 'I nostri corsi | Corpo Bandistico di Castelcovati',
 	description:
 		'Gli strumenti della banda, la musica d\u2019insieme e il corso di teoria e solfeggio: ascolta ogni strumento e apri la scheda del corso.',
+	jsonLd: [nodoElencoCorsi(corsi, Astro.site)],
 };
 
 // riuso delle immagini hero della sezione "scuola" per coerenza visiva

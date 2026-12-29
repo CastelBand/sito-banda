@@ -1,6 +1,7 @@
 ---
 import settings from '../../config/settings.js';
 import ThemeProvider from '../theme-switcher/ThemeProvider.astro';
+import { nodiAssociazione, serializzaJsonLd } from '../../lib/datiStrutturati';
 
 import '../../styles/index.css';
 
@@ -9,6 +10,10 @@ export interface Props {
 	description?: string;
 	canonicalURL?: URL | string;
 	image?: string;
+	/** Esclude la singola pagina dai motori, anche a sito indicizzabile. */
+	noindex?: boolean;
+	/** Nodi schema.org della pagina, oltre a quelli dell'associazione. */
+	jsonLd?: Record<string, unknown>[];
 }
 
 const title = Astro.props.title || settings.title;
@@ -25,6 +30,17 @@ const image = new URL(
 // Vedi astro.config.mjs: si attiva con SITE_INDEXABLE=true fra le variabili
 // di build. Il meta noindex vale anche se qualcuno linka la pagina da fuori.
 const indicizzabile = import.meta.env.SITE_INDEXABLE === 'true';
+
+const robots = !indicizzabile
+	? 'noindex, nofollow'
+	: Astro.props.noindex
+	? 'noindex, follow'
+	: null;
+
+const jsonLd = serializzaJsonLd([
+	...nodiAssociazione(Astro.site),
+	...(Astro.props.jsonLd ?? []),
+]);
 ---
 
 <!-- Global Metadata -->
@@ -36,7 +52,7 @@ const indicizzabile = import.meta.env.SITE_INDEXABLE === 'true';
 <meta name="title" content={title} />
 <meta name="description" content={description} />
 <link rel="canonical" href={canonicalURL} />
-{!indicizzabile && <meta name="robots" content="noindex, nofollow" />}
+{robots && <meta name="robots" content={robots} />}
 <!-- Generator -->
 <meta name="generator" content={Astro.generator} />
 <!-- Open Graph / Facebook -->
@@ -61,6 +77,9 @@ const indicizzabile = import.meta.env.SITE_INDEXABLE === 'true';
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
 <meta property="twitter:image" content={image} />
+
+<!-- Dati strutturati schema.org -->
+<script is:inline type="application/ld+json" set:html={jsonLd} />
 
 <!-- For Demonstration of the themes -->
 {settings.enableThemeSwitcher && <ThemeProvider />}

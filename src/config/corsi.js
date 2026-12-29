@@ -270,7 +270,11 @@ export const datiOrganizzativi = {
 	'canto-moderno': { insegnante: 'Stefania Bonometti', giorni: 'Martedì' },
 	// Il perfezionamento non ha un docente fisso: lo segue chi insegna lo
 	// strumento dell'allievo. Non è un segnaposto, è la risposta.
-	perfezionamento: { insegnante: 'L’insegnante del tuo strumento' },
+	perfezionamento: {
+		insegnante: 'L’insegnante del tuo strumento',
+		// non è il nome di una persona: i dati strutturati lo saltano
+		insegnanteGenerico: true,
+	},
 };
 
 /** Età minima per i corsi di strumento e canto, dal regolamento. */

@@ -308,7 +308,7 @@ const seo = {
 			<section class="reg__sezione">
 				<h2>Contatti</h2>
 				<ul class="reg__contatti">
-					<li><a href="tel:+393717711684" class="tabular">+39 371 771 1684</a> <span class="reg__nota">(anche WhatsApp)</span></li>
+					<li><a href={`tel:${settings.telefono.replace(/\s/g, '')}`} class="tabular">{settings.telefono}</a> <span class="reg__nota">(anche WhatsApp)</span></li>
 					<li><a href={`mailto:${settings.email}`}>{settings.email}</a></li>
 					<li><a href={`mailto:${settings.pec}`}>{settings.pec}</a> <span class="reg__nota">(PEC)</span></li>
 					<li>Codice fiscale <span class="tabular">{settings.codiceFiscale}</span></li>

@@ -19,6 +19,14 @@ export default {
 	sedeLegale: 'Via Aldo Moro snc, 25030 Castelcovati (BS)',
 	pec: 'corpobandistico.castelcovati@pec.it',
 	email: 'corpobandistico.castelcovati@gmail.com',
+	telefono: '+39 371 771 1684',
+	// Anni di fondazione, dalle pagine Chi siamo e La scuola: finiscono nei dati
+	// strutturati per i motori di ricerca (src/lib/datiStrutturati.ts).
+	annoFondazione: '1985',
+	scuola: {
+		nome: 'Accademia Musicale di Castelcovati',
+		annoFondazione: '1989',
+	},
 	// Attestazione RUNTS richiesta, in attesa di riscontro.
 	runts: 'Iscritto dal 21/07/2026',
 	// Striscia sopra l'header, presente su ogni pagina. Metti `annuncio: null`

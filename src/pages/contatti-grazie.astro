@@ -5,6 +5,9 @@ import Layout from '../layouts/Page.astro';
 const seo = {
 	title: 'Messaggio inviato | Corpo Bandistico di Castelcovati',
 	description: 'Conferma di invio del modulo di contatto.',
+	// Ha senso solo dopo l'invio del modulo: fuori dai risultati di ricerca.
+	// È esclusa anche dalla sitemap, in astro.config.mjs.
+	noindex: true,
 };
 ---
 
