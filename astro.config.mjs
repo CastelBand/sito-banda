@@ -48,23 +48,32 @@ export default defineConfig({
 	  pubblicato su WindDoc compare subito senza ricostruire il sito.
 	*/
 	adapter: vercel(),
-	integrations: [sitemap(), mdx(), lit(), icon()],
+	integrations: [
+		// La conferma di invio del modulo è noindex: non va proposta ai motori.
+		sitemap({
+			filter: pagina => new URL(pagina).pathname !== '/contatti-grazie/',
+		}),
+		mdx(),
+		lit(),
+		icon(),
+	],
 	/*
 	  URL del vecchio sito, ancora indicizzate da Google (scansionate l'ultima
 	  volta il 7 agosto 2026, prima del passaggio a questo sito) ma senza più
-	  una pagina corrispondente qui: le mandiamo alla home invece di lasciarle
-	  rispondere 404, per non perdere del tutto il valore SEO dei vecchi link.
+	  una pagina con lo stesso indirizzo qui: ognuna va alla pagina che oggi ne
+	  tratta l'argomento. Non alla home: Google considera "soft 404" i redirect
+	  verso una pagina non pertinente e ne scarta il valore.
 	*/
 	redirects: {
-		'/consiglio': '/',
-		'/dona': '/',
-		'/direttore': '/',
-		'/storia': '/',
-		'/accademia': '/',
-		'/accademia/insegnanti': '/',
-		'/accademia/insegnante': '/',
-		'/contatti': '/',
-		'/accademia/contatti': '/',
+		'/consiglio': '/company/about',
+		'/dona': '/5-per-mille',
+		'/direttore': '/company/about',
+		'/storia': '/company/about',
+		'/accademia': '/scuola',
+		'/accademia/insegnanti': '/scuola/corsi',
+		'/accademia/insegnante': '/scuola/corsi',
+		'/contatti': '/company/contact',
+		'/accademia/contatti': '/company/contact',
 	},
 	vite: {
 		plugins: [tailwindcss()],

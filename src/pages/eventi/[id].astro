@@ -11,6 +11,7 @@ import {
   toFormUrlEncoded,
   statoIscrizione,
 } from '../../lib/winddoc';
+import { nodoEvento } from '../../lib/datiStrutturati';
 
 // Pagina generata a ogni richiesta: niente getStaticPaths, l'id arriva
 // dall'URL. Così un evento appena pubblicato è raggiungibile subito, senza
@@ -133,7 +134,17 @@ const dettaglioQuota =
     ? `Quota di partecipazione: ${quotaNumber.toFixed(2)} €`
     : 'Evento gratuito';
 
+// Null se l'evento non esiste o non ha una data: in quel caso niente Event.
+const eventoStrutturato = trovato
+  ? nodoEvento(
+      eventoDettaglio,
+      new URL(`/eventi/${id}`, Astro.site).href,
+      Astro.site
+    )
+  : null;
+
 const seo = {
+  jsonLd: eventoStrutturato ? [eventoStrutturato] : [],
   title: `${titolo} | Evento`,
   description:
     descrizione
