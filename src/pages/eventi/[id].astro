@@ -11,7 +11,7 @@ import {
   toFormUrlEncoded,
   statoIscrizione,
 } from '../../lib/winddoc';
-import { nodoEvento } from '../../lib/datiStrutturati';
+import { nodoEvento, testoDaHtml } from '../../lib/datiStrutturati';
 
 // Pagina generata a ogni richiesta: niente getStaticPaths, l'id arriva
 // dall'URL. Così un evento appena pubblicato è raggiungibile subito, senza
@@ -143,12 +143,16 @@ const eventoStrutturato = trovato
     )
   : null;
 
+// La descrizione di WindDoc è HTML: nei meta tag va solo il testo.
+const descrizioneTesto = testoDaHtml(descrizione);
+
 const seo = {
   jsonLd: eventoStrutturato ? [eventoStrutturato] : [],
   title: `${titolo} | Evento`,
   description:
-    descrizione
-      ? descrizione.slice(0, 150) + (descrizione.length > 150 ? '…' : '')
+    descrizioneTesto
+      ? descrizioneTesto.slice(0, 150) +
+        (descrizioneTesto.length > 150 ? '…' : '')
       : `Dettaglio evento ${titolo}`,
 };
 ---

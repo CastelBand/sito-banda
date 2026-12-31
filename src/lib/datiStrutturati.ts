@@ -166,7 +166,7 @@ const ENTITA: Record<string, string> = {
 };
 
 /** Testo semplice dall'HTML dell'editor di WindDoc. */
-function testoDaHtml(html: string): string {
+export function testoDaHtml(html: string): string {
 	return html
 		.replace(/<(style|script)\b[\s\S]*?<\/\1>/gi, ' ')
 		.replace(/<[^>]*>/g, ' ')
